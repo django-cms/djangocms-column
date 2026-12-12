@@ -1,4 +1,5 @@
 from django import forms
+from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
 from .models import WIDTH_CHOICES, MultiColumns
@@ -32,6 +33,10 @@ class MultiColumnForm(forms.ModelForm):
             "column afterwards."
         )
     )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['create'].choices = getattr(settings, 'COLUMN_NUM_CHOICES', self.NUM_COLUMNS)
 
     class Meta:
         model = MultiColumns

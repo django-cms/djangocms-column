@@ -39,6 +39,22 @@ the default is::
 
 but you can change that to fit your CSS grid framework or other purposes.
 
+To customize how many columns can be created at once, set ``COLUMN_NUM_CHOICES``
+in your ``settings.py``. For example, to offer only one through four columns::
+
+    COLUMN_NUM_CHOICES = tuple((number, str(number)) for number in range(1, 5))
+
+By default, the form offers zero through ten columns. Custom choices control
+both the dropdown and form validation; submitted values outside these choices
+are rejected. Labels and nonconsecutive choices can also be customized.
+
+Tests
+-----
+
+After installing the package, run the form tests with::
+
+    python -m django test tests --settings=tests.settings
+
 Translations
 ------------
 
